@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173a60">
+<title>상담 신청 | 인천 산곡역 자이 힐스테이트 하늘채</title>
+<meta name="description" content="인천 산곡역 자이 힐스테이트 하늘채 분양 상담 신청. 간단한 5단계 설문 후 담당자가 곧 연락드립니다. 분양문의 1688-4759.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sangok-xihills.github.io/lead/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f80ed'/%3E%3Cpath d='M20 46V18h8l4 12 4-12h8v28h-7V30l-4 11-4-11v16z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/img/gallery-84b-1600.webp" as="image">
+<link rel="preload" href="/assets/font/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font/Pretendard-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:Pretendard;src:url("/assets/font/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap;font-style:normal}
+@font-face{font-family:Pretendard;src:url("/assets/font/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap;font-style:normal}
+@font-face{font-family:Pretendard;src:url("/assets/font/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap;font-style:normal}
+@font-face{font-family:Pretendard;src:url("/assets/font/Pretendard-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap;font-style:normal}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 16px;
+  color:#111827;
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px; line-height:1.5; letter-spacing:-.02em;
+  background-color:#1b3d63;
+  background-image:linear-gradient(180deg, rgba(24,54,90,.72) 0%, rgba(19,45,77,.80) 100%), url("/assets/img/gallery-84b-1600.webp");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input{font:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #2f80ed;outline-offset:2px}
+
+.center{
+  flex:1; width:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:28px 0 22px;
+}
+
+/* ---------- 흰색 카드 ---------- */
+.card{
+  width:100%; max-width:460px; min-height:452px;
+  display:flex; flex-direction:column;
+  background:#fff; border-radius:20px;
+  padding:30px 26px 30px;
+  box-shadow:0 24px 60px rgba(4,16,32,.40);
+  animation:cardIn .42s cubic-bezier(.22,.61,.36,1) both;
+}
+.eyebrow{
+  margin:0 0 7px; text-align:center;
+  color:#2f80ed; font-size:13px; font-weight:700; letter-spacing:-.01em;
+}
+.title{
+  margin:0 0 22px; text-align:center;
+  color:#111827; font-weight:800; letter-spacing:-.035em; line-height:1.32;
+  font-size:clamp(20px, 5.2vw, 25px);
+  word-break:keep-all;
+}
+.progress{
+  height:6px; width:100%; border-radius:999px; background:#e9ecef; overflow:hidden;
+}
+.progress-fill{
+  height:100%; width:20%; border-radius:999px;
+  background:linear-gradient(90deg,#2f80ed,#4aa3ff);
+  transition:width .38s cubic-bezier(.22,.61,.36,1);
+}
+.progress-meta{
+  display:flex; justify-content:flex-end;
+  margin:7px 0 0;
+  color:#9aa1a9; font-size:12px; font-weight:600; line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 단계 ---------- */
+#leadForm{flex:1; display:flex; flex-direction:column}
+.step{display:none; flex:1}
+.step.active{display:block; animation:stepIn .26s ease both}
+.step h2{
+  margin:24px 0 6px; color:#111827;
+  font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1.35;
+  word-break:keep-all;
+}
+.step .desc{
+  margin:0 0 20px; color:#6b7280;
+  font-size:13.5px; font-weight:400; line-height:1.55;
+  word-break:keep-all;
+}
+
+/* 선택 버튼 */
+.choices{display:flex; flex-wrap:wrap; gap:10px}
+.choice{
+  background:#fff; border:1px solid #e1e5ea; border-radius:10px;
+  padding:11px 22px; min-height:46px;
+  color:#1f2937; font-size:15px; font-weight:600; letter-spacing:-.02em;
+  transition:border-color .15s, background-color .15s, color .15s, box-shadow .15s;
+}
+.choice:hover{border-color:#4aa3ff; color:#1a73e8; background:#f6faff}
+.choice[aria-pressed="true"],
+.choice.selected{
+  border-color:#2f80ed; background:#eef5ff; color:#1a6fe0; font-weight:700;
+  box-shadow:inset 0 0 0 1px #2f80ed;
+}
+
+/* 입력 */
+.field{
+  width:100%; height:52px;
+  border:1.5px solid #dfe3e8; border-radius:10px;
+  padding:0 14px; background:#fff;
+  color:#111827; font-size:17px; font-weight:600; letter-spacing:-.01em;
+  outline:none; transition:border-color .15s, box-shadow .15s;
+}
+.field::placeholder{color:#a7aeb6; font-weight:500}
+.field:focus{border-color:#2f80ed; box-shadow:0 0 0 3px rgba(47,128,237,.15)}
+.field.is-error{border-color:#e5484d}
+.error{
+  margin:8px 0 0; color:#e5484d;
+  font-size:13px; font-weight:600; line-height:1.45; letter-spacing:-.01em;
+}
+.error[hidden]{display:none}
+
+/* 하단 이동 버튼 */
+.nav-row{display:flex; gap:10px; margin-top:24px}
+.btn{
+  height:50px; border-radius:10px;
+  font-size:16px; font-weight:700; letter-spacing:-.02em;
+  transition:background-color .15s, transform .1s, opacity .15s;
+}
+.btn:active{transform:scale(.985)}
+.btn--back{
+  flex:0 0 auto; min-width:84px; padding:0 18px;
+  background:#f3f4f6; border:1px solid #e5e7eb; color:#4b5563;
+}
+.btn--back:hover{background:#e9ebef}
+.btn--next, .btn--submit{
+  flex:1; border:0; color:#fff;
+  background:linear-gradient(180deg,#3b9cff,#2378e8);
+  box-shadow:0 6px 14px rgba(35,120,232,.28);
+}
+.btn--next:hover, .btn--submit:hover{background:linear-gradient(180deg,#2f8ff5,#1c6cd8)}
+.btn--submit{font-size:15.5px}
+.btn[disabled]{opacity:.65; cursor:default}
+
+/* 개인정보 동의 */
+.consent{
+  margin-top:4px; padding:14px 14px 12px;
+  background:#f7f8fa; border:1px solid #e9ecef; border-radius:12px;
+  color:#4b5563; font-size:13px; line-height:1.55;
+}
+.consent-list{margin:0; padding:0}
+.consent-list > div{display:flex; gap:8px; margin:0 0 4px}
+.consent-list dt{flex:0 0 62px; color:#6b7280}
+.consent-list dd{margin:0; color:#1f2937; font-weight:600}
+.agree{
+  display:flex; align-items:center; gap:8px;
+  margin-top:10px; padding-top:11px; border-top:1px solid #e5e8ec;
+  color:#111827; font-size:13.5px; font-weight:700; cursor:pointer;
+}
+.agree input{flex:0 0 auto; width:18px; height:18px; margin:0; accent-color:#2f80ed; cursor:pointer}
+.agree b{color:#2f80ed; font-weight:700}
+.privacy-link{margin:8px 0 0}
+.privacy-link a{color:#2f80ed; font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:2px}
+
+/* 완료 화면 */
+.done{padding:34px 0 10px; text-align:center}
+.done-icon{
+  width:66px; height:66px; margin:0 auto 18px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; background:#eaf4ff; color:#2f80ed;
+}
+.done h2{margin:0 0 8px; font-size:22px; text-align:center}
+.done .desc{margin:0; text-align:center; font-size:14.5px}
+.done-note{
+  margin:16px 0 0; padding:10px 12px;
+  background:#fff8e6; border:1px solid #f4e3b0; border-radius:10px;
+  color:#7a5b12; font-size:12.5px; line-height:1.5; word-break:keep-all;
+}
+.done-note[hidden]{display:none}
+
+/* ---------- 전화상담 버튼 ---------- */
+.call-btn{
+  width:100%; max-width:460px; height:62px; margin-top:14px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffffff 0%,#eef1f4 100%);
+  color:#111827; font-size:18px; font-weight:800; letter-spacing:-.025em;
+  text-decoration:none;
+  box-shadow:0 10px 26px rgba(0,0,0,.30);
+  transition:transform .15s, box-shadow .15s;
+}
+.call-btn:hover{transform:translateY(-1px); box-shadow:0 14px 30px rgba(0,0,0,.34)}
+.call-btn:active{transform:scale(.992)}
+.call-btn svg{flex:0 0 auto}
+
+/* ---------- 하단 푸터 ---------- */
+.ft{
+  width:100%; max-width:640px;
+  padding:26px 4px calc(18px + env(safe-area-inset-bottom));
+  text-align:center; color:rgba(255,255,255,.9);
+  font-size:12px; line-height:1.75; letter-spacing:-.015em;
+  text-shadow:0 1px 4px rgba(0,0,0,.28);
+  word-break:keep-all;
+}
+.ft p{margin:0}
+.ft strong{font-weight:700}
+.ft .sep{opacity:.45; margin:0 3px}
+.ft a{color:#fff; text-decoration:underline; text-underline-offset:2px}
+.ft-copy{margin-top:8px !important; font-size:11px; opacity:.72}
+
+/* 숨김(허니팟) */
+.hp{position:absolute !important; left:-9999px !important; top:0 !important; width:1px !important; height:1px !important; opacity:0; pointer-events:none}
+
+@keyframes cardIn{from{opacity:0; transform:translateY(10px) scale(.99)} to{opacity:1; transform:none}}
+@keyframes stepIn{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .card,.step.active{animation:none}
+  .progress-fill{transition:none}
+}
+
+/* 작은 화면 보정 */
+@media (max-width:400px){
+  .card{padding:26px 20px 26px; min-height:0}
+  .step h2{font-size:19px}
+  .nav-row{margin-top:20px}
+  .call-btn{font-size:17px; height:58px}
+}
+@media (max-height:700px){
+  .card{min-height:0}
+  .center{padding-top:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="center">
+  <main class="card" id="card" aria-labelledby="leadTitle">
+    <p class="eyebrow">상담 신청</p>
+    <h1 class="title" id="leadTitle">인천 산곡역 자이 힐스테이트 하늘채</h1>
+
+    <div class="progress" id="progress" role="progressbar" aria-label="설문 진행률" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-meta"><span id="progressCount">1 / 5</span></div>
+
+    <form id="leadForm" novalidate>
+      <!-- 허니팟(자동입력 봇 차단 · ad-guard.js의 gate()와 호환) -->
+      <input type="text" name="sgxi_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <!-- STEP 1 / 5 -->
+      <section class="step active" data-step="1">
+        <h2>분양목적을 선택해주세요</h2>
+        <p class="desc">하나만 선택하면 다음으로 넘어갑니다.</p>
+        <div class="choices">
+          <button type="button" class="choice" data-purpose="실거주">실거주</button>
+          <button type="button" class="choice" data-purpose="투자">투자</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 / 5 -->
+      <section class="step" data-step="2">
+        <h2>어떤 점이 궁금하세요?</h2>
+        <p class="desc">관심 있는 항목을 모두 골라주세요. (선택)</p>
+        <div class="choices">
+          <button type="button" class="choice" data-interest="자금·대출 상담" aria-pressed="false">자금·대출 상담</button>
+          <button type="button" class="choice" data-interest="입주시기" aria-pressed="false">입주시기</button>
+          <button type="button" class="choice" data-interest="평형·구조" aria-pressed="false">평형·구조</button>
+          <button type="button" class="choice" data-interest="분양가" aria-pressed="false">분양가</button>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn--back" data-action="prev">이전</button>
+          <button type="button" class="btn btn--next" data-action="next">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 / 5 -->
+      <section class="step" data-step="3">
+        <h2>성함을 알려주세요</h2>
+        <p class="desc">담당자가 연락드릴 때 사용합니다.</p>
+        <input type="text" id="nameInput" class="field" name="name" placeholder="실명을 입력해주세요" autocomplete="name" maxlength="20" enterkeyhint="next" aria-label="성함">
+        <p class="error" id="nameError" role="alert" hidden>실제 이름을 작성해주세요!!</p>
+        <div class="nav-row">
+          <button type="button" class="btn btn--back" data-action="prev">이전</button>
+          <button type="button" class="btn btn--next" data-action="next">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 4 / 5 -->
+      <section class="step" data-step="4">
+        <h2>연락받으실 번호를 입력해주세요</h2>
+        <p class="desc">입력하신 번호로 담당자가 곧 연락드립니다.</p>
+        <input type="tel" id="phoneInput" class="field" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="next" aria-label="연락처">
+        <p class="error" id="phoneError" role="alert" hidden>없는 번호 형식입니다. 휴대폰 번호를 다시 확인해주세요.</p>
+        <div class="nav-row">
+          <button type="button" class="btn btn--back" data-action="prev">이전</button>
+          <button type="button" class="btn btn--next" data-action="next">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 5 / 5 -->
+      <section class="step" data-step="5">
+        <h2>개인정보 수집·이용 동의</h2>
+        <div class="consent">
+          <dl class="consent-list">
+            <div><dt>목적</dt><dd>분양 상담 및 방문 예약 안내</dd></div>
+            <div><dt>항목</dt><dd>성함, 연락처, 관심사항</dd></div>
+            <div><dt>보유기간</dt><dd>상담 완료 후 파기</dd></div>
+          </dl>
+          <label class="agree" for="consentChk">
+            <input type="checkbox" id="consentChk" checked>
+            <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <p class="privacy-link"><a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침 전문 보기 ›</a></p>
+        </div>
+        <p class="error" id="consentError" role="alert" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+        <p class="error" id="submitError" role="alert" hidden></p>
+        <div class="nav-row">
+          <button type="button" class="btn btn--back" data-action="prev">이전</button>
+          <button type="submit" class="btn btn--submit" id="submitBtn">상담 신청 완료하기</button>
+        </div>
+      </section>
+
+      <!-- 완료 화면 -->
+      <section class="step" data-step="done">
+        <div class="done">
+          <div class="done-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>신청이 접수되었습니다.</h2>
+          <p class="desc">담당자가 곧 연락드리겠습니다.</p>
+          <p class="done-note" id="doneNote" hidden></p>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <a class="call-btn" id="callBtn" href="tel:1688-4759" data-lead-tel aria-label="전화상담하기 1688-4759">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.5 2.9 3.8 5.2 6.7 6.7l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
+    <span>전화상담하기 (클릭)</span>
+  </a>
+</div>
+
+<footer class="ft">
+  <p><strong>퍼스트비즈니스센터송도센트로드</strong><span class="sep">|</span>대표 유목영<span class="sep">|</span>사업자등록번호 896-20-01747</p>
+  <p>인천광역시 연수구 인천타워대로 323, A동 13층 1315호 (송도동, 송도 센트로드)</p>
+  <p>분양문의 <a href="tel:1688-4759" data-lead-tel>1688-4759</a><span class="sep">|</span><a href="/privacy/">개인정보처리방침</a></p>
+  <p class="ft-copy">© 2026 산곡역 자이 힐스테이트 하늘채. All rights reserved.</p>
+</footer>
+
+<!-- 부정클릭·광고 유입 파라미터 수집 가드 (외부 전송 없음 · SGXI_COLLECTOR_URL 비어 있음) -->
+<script>window.SGXI_COLLECTOR_URL = "";</script>
+<script src="/assets/ad-guard.js?v=20261204a"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     [설정 ①] 전화상담 번호 — 번호가 바뀌면 이 값만 고치면 됩니다.
+     ============================================================ */
+  var LEAD_PHONE = "1688-4759";
+
+  /* ============================================================
+     [설정 ②] 상담 신청 제출 주소 (LEAD_SUBMIT_URL)  ← 1줄 연결 훅
+     ------------------------------------------------------------
+     여기에 주소를 넣으면 상담 신청 내용이 실제로 전송됩니다.
+       · Google Apps Script 웹앱 : https://script.google.com/macros/s/XXXX/exec
+       · Formspree               : https://formspree.io/f/xxxxxxxx
+       · 그 밖의 POST 수신 주소 (application/x-www-form-urlencoded)
+     비어 있으면(기본값) 전송하지 않고 완료 화면만 보여 주는 데모 상태입니다.
+     보내는 항목: name, phone, purpose, interests, consent, submitted_at,
+                  page, referrer, utm_*, gclid, gbraid, gad_source, gad_campaignid,
+                  네이버 파워링크 파라미터(n_*), sgxi_sid
+     ============================================================ */
+  var LEAD_SUBMIT_URL = "";
+  var LEAD_SUBMIT_MODE = "auto";   /* "auto"(기본) | "cors" | "no-cors" */
+
+  var TOTAL = 5;
+  var NAME_ERR = "실제 이름을 작성해주세요!!";
+  var PHONE_ERR = "없는 번호 형식입니다. 휴대폰 번호를 다시 확인해주세요.";
+
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var form = $("leadForm");
+  var progress = $("progress"), progressFill = $("progressFill"), progressCount = $("progressCount");
+  var nameInput = $("nameInput"), nameError = $("nameError");
+  var phoneInput = $("phoneInput"), phoneError = $("phoneError");
+  var consentChk = $("consentChk"), consentError = $("consentError"), submitError = $("submitError");
+  var submitBtn = $("submitBtn");
+  var doneNote = $("doneNote");
+
+  var state = { step: 1, purpose: "", name: "", phone: "", sending: false };
+
+  /* ---------- 전화번호 반영(설정 ① 한 곳만 고치면 버튼·푸터 모두 반영) ---------- */
+  $$("[data-lead-tel]").forEach(function (el) {
+    if (el.tagName === "A") el.setAttribute("href", "tel:" + LEAD_PHONE.replace(/[^0-9]/g, ""));
+    else el.textContent = LEAD_PHONE;
+  });
+  var callBtn = $("callBtn");
+  if (callBtn) callBtn.setAttribute("href", "tel:" + LEAD_PHONE.replace(/[^0-9]/g, ""));
+
+  /* ---------- 단계 전환 ---------- */
+  function showStep(n, opts) {
+    opts = opts || {};
+    var key = String(n);
+    $$(".step").forEach(function (s) {
+      s.classList.toggle("active", s.getAttribute("data-step") === key);
+    });
+    if (n === "done") {
+      state.step = "done";
+      progressFill.style.width = "100%";
+      progressCount.textContent = TOTAL + " / " + TOTAL;
+      progress.setAttribute("aria-valuenow", String(TOTAL));
+      window.scrollTo(0, 0);
+      return;
+    }
+    state.step = n;
+    progressFill.style.width = Math.round((n / TOTAL) * 100) + "%";
+    progressCount.textContent = n + " / " + TOTAL;
+    progress.setAttribute("aria-valuenow", String(n));
+    if (!opts.noFocus) {
+      if (n === 3) setTimeout(function () { try { nameInput.focus(); } catch (e) {} }, 80);
+      if (n === 4) setTimeout(function () { try { phoneInput.focus(); } catch (e) {} }, 80);
+      if (n === 5) setTimeout(function () { try { consentChk.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    }
+  }
+
+  function setError(el, msg) {
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.hidden = true; el.textContent = ""; }
+  }
+
+  /* ---------- 이름 검증 (가짜 이름 차단) ---------- */
+  var FAKE_NAMES = ["홍길동", "홍길순", "테스트", "테스트중", "아무개", "무명", "이름", "성명", "고객", "손님",
+                    "test", "asdf", "qwer", "asd", "abc", "admin", "name", "user"];
+  var JAMO_ONLY = /^[\u3130-\u318F\u1100-\u11FF]+$/;   /* ㄱ~ㅎ, ㅏ~ㅣ 자모만 */
+
+  function isValidName(raw) {
+    var name = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+    if (name.length < 2 || name.length > 20) return false;
+    var flat = name.replace(/\s/g, "");
+    if (flat.length < 2) return false;
+    if (/^(.)\1+$/.test(flat)) return false;           /* ㅁㅁㅁ · ㅎㅎㅎ · aaa */
+    if (JAMO_ONLY.test(flat)) return false;            /* ㄱㄴㄷ · ㅁㅁ */
+    if (!/[가-힣a-zA-Z]/.test(flat)) return false;     /* 한글·영문 없음 */
+    if (/[0-9]/.test(flat)) return false;              /* 숫자 포함 */
+    var lower = flat.toLowerCase();
+    if (FAKE_NAMES.indexOf(lower) !== -1) return false;
+    if (/(테스트|홍길동|아무개|무명|test|asdf|qwer)/i.test(flat)) return false;
+    return true;
+  }
+
+  /* ---------- 연락처 검증 · 자동 하이픈 ---------- */
+  function digitsOnly(v) { return String(v == null ? "" : v).replace(/\D/g, "").slice(0, 11); }
+
+  function formatPhone(d) {
+    d = digitsOnly(d);
+    if (!d) return "";
+    if (d.length < 4) return d;
+    if (d.indexOf("02") === 0) {                        /* 서울 02 */
+      if (d.length <= 5) return d.slice(0, 2) + "-" + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + "-" + d.slice(2, d.length - 4) + "-" + d.slice(d.length - 4);
+      return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+    }
+    if (d.indexOf("010") === 0) {                       /* 010-XXXX-XXXX */
+      if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+    }
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+  }
+
+  var FAKE_TAILS = ["12345678", "01234567", "23456789", "34567890", "45678901",
+                    "98765432", "87654321", "56781234", "00000000", "11111111", "22222222",
+                    "33333333", "44444444", "55555555", "66666666", "77777777",
+                    "88888888", "99999999", "12341234", "11112222", "00001111",
+                    "11223344", "12121212", "01010101",
+                    "1234567", "2345678", "3456789", "0123456", "9876543", "7654321"];
+
+  function isFakePhone(d) {
+    var rest = d.slice(3);                              /* 앞 3자리(010 등) 제외 */
+    if (/^(\d)\1+$/.test(rest)) return true;            /* 0000-0000 · 1111-1111 */
+    if (FAKE_TAILS.indexOf(rest) !== -1) return true;   /* 1234-5678 등 */
+    if (rest.length === 8) {
+      var a = rest.slice(0, 4), b = rest.slice(4);
+      if (/^(\d)\1{3}$/.test(a) && /^(\d)\1{3}$/.test(b)) return true;
+      if (a === b) return true;                         /* 1234-1234 */
+    }
+    return false;
+  }
+
+  function isValidPhone(raw) {
+    var d = digitsOnly(raw);
+    if (!/^01[016789]\d{7,8}$/.test(d)) return false;   /* 휴대폰 번호만 */
+    if (d.indexOf("010") === 0 && d.length !== 11) return false;
+    if (isFakePhone(d)) return false;
+    return true;
+  }
+
+  /* ---------- 이벤트: 1단계 ---------- */
+  $$("[data-purpose]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.purpose = btn.getAttribute("data-purpose");
+      $$("[data-purpose]").forEach(function (b) { b.classList.toggle("selected", b === btn); });
+      setTimeout(function () { showStep(2); }, 130);
+    });
+  });
+
+  /* ---------- 이벤트: 2단계 토글 ---------- */
+  $$("[data-interest]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+  });
+
+  function selectedInterests() {
+    return $$("[data-interest]").filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })
+      .map(function (b) { return b.getAttribute("data-interest"); });
+  }
+
+  /* ---------- 이벤트: 이전/다음 ---------- */
+  $$("[data-action='prev']").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (state.step > 1) showStep(state.step - 1);
+    });
+  });
+  function goNext() {
+    var s = state.step;
+    if (s === 2) { showStep(3); return; }
+    if (s === 3) {
+      var okName = isValidName(nameInput.value);
+      setError(nameError, okName ? "" : NAME_ERR);
+      nameInput.classList.toggle("is-error", !okName);
+      if (!okName) { nameInput.focus(); return; }
+      state.name = nameInput.value.replace(/\s+/g, " ").trim();
+      showStep(4);
+      return;
+    }
+    if (s === 4) {
+      var okPhone = isValidPhone(phoneInput.value);
+      setError(phoneError, okPhone ? "" : PHONE_ERR);
+      phoneInput.classList.toggle("is-error", !okPhone);
+      if (!okPhone) { phoneInput.focus(); return; }
+      state.phone = formatPhone(digitsOnly(phoneInput.value));
+      showStep(5);
+      return;
+    }
+  }
+  $$("[data-action='next']").forEach(function (btn) {
+    btn.addEventListener("click", goNext);
+  });
+
+  nameInput.addEventListener("input", function () {
+    setError(nameError, ""); nameInput.classList.remove("is-error");
+  });
+  phoneInput.addEventListener("input", function () {
+    var formatted = formatPhone(digitsOnly(phoneInput.value));
+    if (phoneInput.value !== formatted) phoneInput.value = formatted;
+    setError(phoneError, ""); phoneInput.classList.remove("is-error");
+  });
+  consentChk.addEventListener("change", function () {
+    if (consentChk.checked) setError(consentError, "");
+  });
+
+  /* ---------- 제출 ---------- */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.step === 5) trySubmit();
+    else if (state.step === 2 || state.step === 3 || state.step === 4) goNext();
+  });
+
+  function collectPayload() {
+    var payload = {
+      name: state.name,
+      phone: state.phone,
+      purpose: state.purpose || "",
+      interests: selectedInterests().join(", "),
+      consent: consentChk.checked ? "동의" : "",
+      submitted_at: new Date().toISOString(),
+      page: location.pathname,
+      referrer: document.referrer || ""
+    };
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+                "gclid", "gbraid", "wbraid", "gad_source", "gad_campaignid",
+                "n_media", "n_query", "n_ad", "n_keyword", "n_keyword_id", "n_rank",
+                "n_campaign_type", "n_match", "n_ad_group_type", "n_contract",
+                "n_campaign", "n_ad_group", "n_ad_type", "n_network", "n_click_id", "NaPm"];
+    if (q) {
+      KEYS.forEach(function (k) {
+        var v = q.get(k);
+        if (v) payload[k] = String(v).slice(0, 200);
+      });
+    }
+    try {
+      var st = (window.SGXIGuard && window.SGXIGuard.stats) ? window.SGXIGuard.stats() : null;
+      if (st) {
+        payload.sgxi_sid = st.sid || "";
+        var p = st.params || {};
+        Object.keys(p).forEach(function (k) {
+          if (!payload[k] && p[k]) payload[k] = String(p[k]).slice(0, 200);
+        });
+      }
+    } catch (e) {}
+    return payload;
+  }
+
+  function sendLead(payload) {
+    /* LEAD_SUBMIT_URL 이 비어 있으면 데모: 전송 없이 완료 화면만 표시 */
+    if (!LEAD_SUBMIT_URL) {
+      return new Promise(function (resolve) {
+        setTimeout(function () { resolve({ ok: true, demo: true }); }, 450);
+      });
+    }
+    var body = new URLSearchParams();
+    Object.keys(payload).forEach(function (k) {
+      var v = payload[k];
+      body.append(k, Array.isArray(v) ? v.join(", ") : (v == null ? "" : String(v)));
+    });
+    var mode = LEAD_SUBMIT_MODE;
+    if (!mode || mode === "auto") {
+      mode = /^https:\/\/script\.google\.com\//i.test(LEAD_SUBMIT_URL) ? "no-cors" : "cors";
+    }
+    var opts = { method: "POST", mode: mode, body: body, credentials: "omit" };
+    if (mode === "cors") opts.headers = { "Accept": "application/json" };
+
+    return fetch(LEAD_SUBMIT_URL, opts).then(function (res) {
+      if (mode === "no-cors") return { ok: true };        /* 응답 내용은 볼 수 없지만 전송됨 */
+      if (res && res.ok) return { ok: true };
+      return { ok: false, message: "접수에 실패했습니다. 잠시 후 다시 시도하시거나 " + LEAD_PHONE + "로 전화 주세요." };
+    }).catch(function () {
+      return { ok: false, message: "네트워크 오류로 접수되지 않았습니다. " + LEAD_PHONE + "로 전화 주시면 바로 안내드리겠습니다." };
+    });
+  }
+
+  function trySubmit() {
+    if (state.sending) return;
+    setError(submitError, "");
+    setError(consentError, "");
+
+    /* 뒤로 돌아가 값을 바꾼 경우까지 다시 확인 */
+    var name = nameInput.value.replace(/\s+/g, " ").trim();
+    if (!isValidName(name)) {
+      setError(nameError, NAME_ERR); nameInput.classList.add("is-error");
+      showStep(3); return;
+    }
+    var phoneOk = isValidPhone(phoneInput.value);
+    if (!phoneOk) {
+      setError(phoneError, PHONE_ERR); phoneInput.classList.add("is-error");
+      showStep(4); return;
+    }
+    if (!consentChk.checked) {
+      setError(consentError, "개인정보 수집·이용에 동의해 주세요.");
+      try { consentChk.focus(); } catch (e) {}
+      return;
+    }
+
+    state.name = name;
+    state.phone = formatPhone(digitsOnly(phoneInput.value));
+
+    /* 자동입력 봇(허니팟) · 중복/도배 방어 — ad-guard.js가 있으면 함께 확인 */
+    if (window.SGXIGuard && typeof window.SGXIGuard.gate === "function") {
+      var g = null;
+      try { g = window.SGXIGuard.gate(state.phone); } catch (e) { g = null; }
+      if (g && g.ok === false) {
+        if (g.msg) {
+          setError(submitError, g.msg.replace(/1800-8919/g, LEAD_PHONE));
+        }
+        return;
+      }
+    }
+
+    state.sending = true;
+    submitBtn.disabled = true;
+    var label = submitBtn.textContent;
+    submitBtn.textContent = "신청 중…";
+
+    sendLead(collectPayload()).then(function (res) {
+      state.sending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+      if (!res.ok) {
+        setError(submitError, res.message || ("접수되지 않았습니다. " + LEAD_PHONE + "로 전화 주세요."));
+        return;
+      }
+      /* 전송 성공 시에만 부정클릭 가드에 리드(전환) 기록 */
+      try {
+        if (window.SGXIGuard && typeof window.SGXIGuard.lead === "function") window.SGXIGuard.lead(state.phone);
+      } catch (e) {}
+      if (res.demo) {
+        doneNote.textContent = "※ 접수 연동 전 테스트 상태입니다. 빠른 상담은 " + LEAD_PHONE + "로 전화해 주세요.";
+        doneNote.hidden = false;
+      } else {
+        doneNote.hidden = true; doneNote.textContent = "";
+      }
+      showStep("done");
+    });
+  }
+
+  /* 뒤로가기 등으로 돌아왔을 때 1·2단계 선택 상태 복원 */
+  showStep(1, { noFocus: true });
+})();
+</script>
+</body>
+</html>
